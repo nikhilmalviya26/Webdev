@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RICR Student Interaction Panel</title>
+</head>
+<body>
+
+    <h1>RICR Student Interaction Panel</h1>
+
+    <button onclick="showWelcome()">Show Welcome Message</button>
+    <button onclick="showReminder()">Show Course Reminder</button>
+
+    <h2>Explore RICR Courses</h2>
+
+    <p id="java" onmouseover="changeText()" onmouseout="restoreText()">
+        Java Programming
+    </p>
+
+    <p ondblclick="this.innerHTML='You selected Web Development!'">
+        Web Development (Double Click)
+    </p>
+
+    <p>Python Programming</p>
+
+    <h3>Event Explanation</h3>
+
+    <p>onclick: Executes a function when a button is clicked.</p>
+    <p>onmouseover: Changes text when the mouse moves over an element.</p>
+    <p>onmouseout: Restores the original text when the mouse moves away.</p>
+    <p>ondblclick: Executes an action when an element is double-clicked.</p>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

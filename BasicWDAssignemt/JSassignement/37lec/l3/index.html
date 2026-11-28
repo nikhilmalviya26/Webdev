@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Keyboard Activity</title>
+</head>
+<body>
+
+    <h1>Student Keyboard Activity</h1>
+
+    <input type="text" onkeydown="keyPressed()" onkeyup="keyReleased()">
+
+    <p id="status">Press a key to begin.</p>
+    <p id="release"></p>
+
+    <h2>RICR Course Portal</h2>
+
+    <input type="text" onkeydown="courseKeyDown()" onkeyup="courseKeyUp()">
+
+    <p id="downStatus">Press any key.</p>
+    <p id="upStatus">Release any key.</p>
+
+    <h3>Keyboard Event Explanation</h3>
+
+    <p>keydown: Occurs when a keyboard key is pressed.</p>
+    <p>keyup: Occurs when a keyboard key is released.</p>
+    <p>Keyboard events allow JavaScript to respond to keyboard interactions.</p>
+    <p>keypress is an older deprecated event and should generally not be used in new code.</p>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
