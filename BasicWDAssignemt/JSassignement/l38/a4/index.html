@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RICR Event Capturing</title>
+</head>
+<body>
+
+    <h1>RICR Event Capturing Demo</h1>
+
+    <div id="grandparent">
+        Grandparent
+
+        <div id="parent">
+            Parent
+
+            <button id="child">Click Me</button>
+        </div>
+    </div>
+
+    <h2>RICR Event Propagation Comparison</h2>
+
+    <div id="captureGrandparent">
+        Course Dashboard
+
+        <div id="captureParent">
+            Course Section
+            <button id="captureChild">Capturing Demo</button>
+        </div>
+    </div>
+
+    <br>
+
+    <div id="bubbleGrandparent">
+        Course Dashboard
+
+        <div id="bubbleParent">
+            Course Section
+            <button id="bubbleChild">Bubbling Demo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
