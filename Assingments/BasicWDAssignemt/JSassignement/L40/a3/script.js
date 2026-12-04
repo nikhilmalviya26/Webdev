@@ -1,145 +1,57 @@
 
-let student = {
-    name: "Nikhil Malviya",
-    age: 23,
-    city: "Bhopal",
-    course: "B.Tech CSE",
-    email: undefined,
-    phone: null,
+let marksOutput = document.getElementById("marksOutput");
+let geometryOutput = document.getElementById("geometryOutput");
 
-    address: {
-        city: "Bhopal",
-        state: "Madhya Pradesh"
-    }
-};
-
-function showProfile() {
-
-    let { name, age, city, course } = student;
-
-    let { name: studentName, course: studentCourse } = student;
-
-    let {
-        email = "Not Provided",
-        city: studentCity = "Bhopal"
-    } = student;
-
-    let { phone = "Not Available" } = student;
-
-    let {
-        address: {
-            city: addressCity,
-            state: addressState
-        }
-    } = student;
-
-    let result = `
-        <h3>Student Profile</h3>
-        Name: ${name}<br>
-        Age: ${age}<br>
-        City: ${city}<br>
-        Course: ${course}<br>
-
-        <hr>
-
-        <h3>Selected Properties</h3>
-        Student Name: ${studentName}<br>
-        Student Course: ${studentCourse}<br>
-
-        <hr>
-
-        <h3>Default Values</h3>
-        Email: ${email}<br>
-        Default City: ${studentCity}<br>
-        Phone Default: ${phone}<br>
-        Null Phone Value: ${student.phone}<br>
-
-        <hr>
-
-        <h3>Nested Address</h3>
-        Address City: ${addressCity}<br>
-        Address State: ${addressState}
-    `;
-
-    document.getElementById("studentOutput").innerHTML = result;
+function showMarks(title, value) {
+    marksOutput.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
 }
 
-let course1 = {
-    title: "Java Full Stack",
-    duration: "6 Months",
-    fee: 25000,
-
-    instructor: {
-        name: "Amit Sharma",
-        experience: "5 Years"
-    }
-};
-
-let course2 = {
-    title: "Web Development",
-    fee: 15000,
-
-    instructor: {
-        name: "Rahul Verma",
-        experience: "3 Years"
-    }
-};
-
-function displayCourse({
-    title = "Untitled Course",
-    fee = 0,
-    duration = "3 months"
-} = {}) {
-
-    return `
-        <h3>Course Information</h3>
-        Course Name: ${title}<br>
-        Duration: ${duration}<br>
-        Fee: ₹${fee}<br>
-    `;
+function showGeometry(title, value) {
+    geometryOutput.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
 }
 
-function displayInstructor({
-    instructor: {
-        name,
-        experience
-    } = {
-        name: "Not Available",
-        experience: "Not Available"
-    }
-} = {}) {
+let marks = [85.6, 72.4, 90.8, 65.5, 88.9];
 
-    return `
-        <h3>Instructor Information</h3>
-        Instructor Name: ${name}<br>
-        Experience: ${experience}<br>
-    `;
-}
+showMarks("Student Marks", marks.join(", "));
+showMarks("Round Mark", Math.round(85.6));
+showMarks("Floor Mark", Math.floor(85.6));
+showMarks("Ceil Mark", Math.ceil(85.6));
+showMarks("Truncated Mark", Math.trunc(85.6));
+showMarks("Lowest Mark", Math.min(...marks));
+showMarks("Highest Mark", Math.max(...marks));
 
-function showCourses() {
+let difference = 75 - 90;
+showMarks("Absolute Difference", Math.abs(difference));
 
-    let { title: courseName } = course1;
+showMarks("Addition", 80 + 90);
+showMarks("Subtraction", 90 - 75);
+showMarks("Multiplication", 80 * 2);
+showMarks("Division", 90 / 2);
+showMarks("Remainder", 85 % 2);
 
-    let result = `
-        <h3>Renamed Property</h3>
-        Course Name: ${courseName}<br>
-        <hr>
-    `;
+showMarks("Sign of Positive Number", Math.sign(10));
+showMarks("Sign of Negative Number", Math.sign(-10));
+showMarks("Sign of Zero", Math.sign(0));
 
-    result += displayCourse(course1);
-    result += displayInstructor(course1);
+let radius = 7;
+let sideA = 3;
+let sideB = 4;
 
-    result += "<hr>";
+showGeometry("Value of PI", Math.PI);
 
-    result += displayCourse(course2);
-    result += displayInstructor(course2);
+let circumference = 2 * Math.PI * radius;
+showGeometry("Circle Circumference", circumference);
 
-    result += "<hr>";
+showGeometry("Square of Radius", Math.pow(radius, 2));
+showGeometry("Square Root of 64", Math.sqrt(64));
+showGeometry("Square Root of -25", Math.sqrt(-25));
+showGeometry("Cube Root of 27", Math.cbrt(27));
 
-    result += `
-        <h3>Default Course</h3>
-        ${displayCourse()}
-    `;
+let hypotenuse = Math.hypot(sideA, sideB);
+showGeometry("Triangle Hypotenuse", hypotenuse);
 
-    document.getElementById("courseOutput").innerHTML = result;
-}
+showGeometry("2 Raised to Power 3", 2 ** 3);
+
+showGeometry("Sign of 25", Math.sign(25));
+showGeometry("Sign of -15", Math.sign(-15));
+showGeometry("Sign of 0", Math.sign(0));
