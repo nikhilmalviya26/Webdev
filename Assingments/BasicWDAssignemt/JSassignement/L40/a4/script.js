@@ -1,77 +1,47 @@
 
-let output = document.getElementById("output");
+let numberButton = document.getElementById("generateNumber");
+let activityButton = document.getElementById("generateActivity");
 
-function show(title, value) {
-    output.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
-}
+let numberOutput = document.getElementById("numberOutput");
+let activityOutput = document.getElementById("activityOutput");
 
-output.innerHTML += "<h2>Assignment 1</h2>";
+numberButton.addEventListener("click", function() {
 
-let courses = ["Java", "Python", "JavaScript", "React"];
-let [course1, course2, course3] = courses;
+    numberOutput.innerHTML = "";
 
-show("First Course", course1);
-show("Second Course", course2);
-show("Third Course", course3);
+    let randomDecimal = Math.random();
 
-let marks = [85, 90, 78, 88];
-let [mark1, mark2, mark3, mark4] = marks;
+    let decimal100 = Math.random() * 100;
 
-show("Student Marks", [mark1, mark2, mark3, mark4].join(", "));
+    let randomInteger = Math.floor(Math.random() * 10);
 
-let studentDetails = ["Nikhil", 23, "Bhopal", "CSE"];
-let [name, age] = studentDetails;
+    let integer1To10 = Math.floor(Math.random() * 10) + 1;
 
-show("Student Name", name);
-show("Student Age", age);
+    numberOutput.innerHTML += `<p>Random Decimal (0 to 1): ${randomDecimal}</p>`;
 
-let colors = ["Red", "Green", "Blue"];
-let [firstColor, , thirdColor] = colors;
+    numberOutput.innerHTML += `<p>Random Decimal (0 to 100): ${decimal100}</p>`;
 
-show("First Color", firstColor);
-show("Third Color", thirdColor);
+    numberOutput.innerHTML += `<p>Random Integer (0 to 9): ${randomInteger}</p>`;
 
-let student = ["Rahul", 21];
-let [studentName, studentAge, city = "Bhopal"] = student;
+    numberOutput.innerHTML += `<p>Random Integer (1 to 10): ${integer1To10}</p>`;
 
-show("Default City", city);
-
-let studentMarks = [75, 80];
-let [firstMark, secondMark, thirdMark = 0] = studentMarks;
-
-show("Default Third Mark", thirdMark);
-
-let [value1 = "Default Value"] = [undefined];
-let [value2 = "Default Value"] = [null];
-
-show("Undefined Default", value1);
-show("Null Value", value2);
+});
 
 
-output.innerHTML += "<h2>Assignment 2</h2>";
+activityButton.addEventListener("click", function() {
 
-let students = ["Nikhil", "Rahul", "Aman", "Rohit", "Karan"];
-let [classRepresentative, ...otherStudents] = students;
+    activityOutput.innerHTML = "";
 
-show("Class Representative", classRepresentative);
-show("Other Students", otherStudents.join(", "));
+    let activity1 = Math.floor(Math.random() * (15 - 5 + 1)) + 5;
 
-let scores = [90, 85, 78, 92, 88];
-let [score1, score2, ...remainingScores] = scores;
+    let activity2 = Math.floor(Math.random() * (15 - 5)) + 5;
 
-show("First Two Scores", `${score1}, ${score2}`);
-show("Remaining Scores", remainingScores.join(", "));
+    let decimalRange = Math.random() * (20 - 10) + 10;
 
-let student1Score = 75;
-let student2Score = 95;
+    activityOutput.innerHTML += `<p>Random Integer (5 to 15): ${activity1}</p>`;
 
-show("Before Swapping", `${student1Score}, ${student2Score}`);
+    activityOutput.innerHTML += `<p>Random Integer (5 to 14): ${activity2}</p>`;
 
-[student1Score, student2Score] = [student2Score, student1Score];
+    activityOutput.innerHTML += `<p>Random Decimal (10 to 20): ${decimalRange}</p>`;
 
-show("After Swapping", `${student1Score}, ${student2Score}`);
-
-let extraScores = [65, 70];
-let [firstScore, secondScore, thirdScore = 50] = extraScores;
-
-show("Default Third Score", thirdScore);
+});
