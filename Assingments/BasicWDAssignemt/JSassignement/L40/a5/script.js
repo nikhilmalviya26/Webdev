@@ -1,77 +1,115 @@
 
-let output = document.getElementById("output");
+let registrationOutput = document.getElementById("registrationOutput");
+let deadlineOutput = document.getElementById("deadlineOutput");
 
-function show(title, value) {
-    output.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
+function showRegistration(title, value) {
+    registrationOutput.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
 }
 
-output.innerHTML += "<h2>Assignment 1</h2>";
-
-let courses = ["Java", "Python", "JavaScript", "React"];
-let [course1, course2, course3] = courses;
-
-show("First Course", course1);
-show("Second Course", course2);
-show("Third Course", course3);
-
-let marks = [85, 90, 78, 88];
-let [mark1, mark2, mark3, mark4] = marks;
-
-show("Student Marks", [mark1, mark2, mark3, mark4].join(", "));
-
-let studentDetails = ["Nikhil", 23, "Bhopal", "CSE"];
-let [name, age] = studentDetails;
-
-show("Student Name", name);
-show("Student Age", age);
-
-let colors = ["Red", "Green", "Blue"];
-let [firstColor, , thirdColor] = colors;
-
-show("First Color", firstColor);
-show("Third Color", thirdColor);
-
-let student = ["Rahul", 21];
-let [studentName, studentAge, city = "Bhopal"] = student;
-
-show("Default City", city);
-
-let studentMarks = [75, 80];
-let [firstMark, secondMark, thirdMark = 0] = studentMarks;
-
-show("Default Third Mark", thirdMark);
-
-let [value1 = "Default Value"] = [undefined];
-let [value2 = "Default Value"] = [null];
-
-show("Undefined Default", value1);
-show("Null Value", value2);
+function showDeadline(title, value) {
+    deadlineOutput.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
+}
 
 
-output.innerHTML += "<h2>Assignment 2</h2>";
+// Assignment 1: Student Registration Date Viewer
 
-let students = ["Nikhil", "Rahul", "Aman", "Rohit", "Karan"];
-let [classRepresentative, ...otherStudents] = students;
+let currentDate = new Date();
 
-show("Class Representative", classRepresentative);
-show("Other Students", otherStudents.join(", "));
+showRegistration("Current Date and Time", currentDate);
 
-let scores = [90, 85, 78, 92, 88];
-let [score1, score2, ...remainingScores] = scores;
+let birthday = new Date("2005-08-15");
 
-show("First Two Scores", `${score1}, ${score2}`);
-show("Remaining Scores", remainingScores.join(", "));
+showRegistration("Student Birthday", birthday.toDateString());
 
-let student1Score = 75;
-let student2Score = 95;
+let eventDate = new Date(2026, 10, 15);
 
-show("Before Swapping", `${student1Score}, ${student2Score}`);
+showRegistration("Institute Event Date", eventDate.toDateString());
 
-[student1Score, student2Score] = [student2Score, student1Score];
+let timestampDate = new Date(0);
 
-show("After Swapping", `${student1Score}, ${student2Score}`);
+showRegistration("Timestamp Zero", timestampDate.toISOString());
 
-let extraScores = [65, 70];
-let [firstScore, secondScore, thirdScore = 50] = extraScores;
+showRegistration("Birthday Year", birthday.getFullYear());
 
-show("Default Third Score", thirdScore);
+showRegistration("Birthday Month", birthday.getMonth() + 1);
+
+showRegistration("Birthday Day", birthday.getDate());
+
+showRegistration("Birthday Weekday Index", birthday.getDay());
+
+showRegistration("Readable Birthday", birthday.toDateString());
+
+showRegistration("Birthday Indian Format",
+    birthday.toLocaleDateString("en-IN"));
+
+showRegistration("Date() Output", Date());
+
+showRegistration("new Date() Output", new Date());
+
+
+// Assignment 2: RICR Assignment Deadline Manager
+
+let deadline = new Date(2026, 10, 30, 10, 30, 0);
+
+showDeadline("Original Deadline", deadline.toString());
+
+showDeadline("Deadline Year", deadline.getFullYear());
+
+showDeadline("Deadline Month", deadline.getMonth() + 1);
+
+showDeadline("Deadline Date", deadline.getDate());
+
+showDeadline("Deadline Weekday Index", deadline.getDay());
+
+showDeadline("Deadline Hours", deadline.getHours());
+
+showDeadline("Deadline Minutes", deadline.getMinutes());
+
+showDeadline("Deadline Seconds", deadline.getSeconds());
+
+
+// Moving deadline forward by seven days
+
+deadline.setDate(deadline.getDate() + 7);
+
+showDeadline("After Adding 7 Days", deadline.toDateString());
+
+
+// Changing year and month
+
+deadline.setFullYear(2027);
+
+deadline.setMonth(0);
+
+showDeadline("After Changing Year and Month", deadline.toDateString());
+
+
+// Changing hours and minutes
+
+deadline.setHours(14);
+
+deadline.setMinutes(45);
+
+showDeadline("Updated Deadline", deadline.toDateString());
+
+showDeadline("Updated Deadline Time", deadline.toLocaleTimeString("en-IN"));
+
+showDeadline("Updated Indian Date",
+    deadline.toLocaleDateString("en-IN"));
+
+
+// Moving date backward by one day
+
+let previousDate = new Date(2026, 11, 1);
+
+showDeadline("Original Date", previousDate.toDateString());
+
+previousDate.setDate(previousDate.getDate() - 1);
+
+showDeadline("Date After Moving Back One Day",
+    previousDate.toDateString());
+
+
+// Displaying UTC formatted date
+
+showDeadline("UTC Formatted Date", deadline.toISOString());
