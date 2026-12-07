@@ -1,117 +1,155 @@
 
-let functionOutput = document.getElementById("functionOutput");
-let recordOutput = document.getElementById("recordOutput");
+let admissionOutput = document.getElementById("admissionOutput");
+let deadlineOutput = document.getElementById("deadlineOutput");
 
-function showFunction(title, value) {
-    functionOutput.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
+function showAdmission(title, value) {
+    admissionOutput.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
 }
 
-function showRecord(title, value) {
-    recordOutput.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
+function showDeadline(title, value) {
+    deadlineOutput.innerHTML += `<p><b>${title}:</b> ${value}</p>`;
 }
 
 
-// Assignment 1: Student Subjects and Fee Calculator
+// Assignment 1: Student Admission Date Manager
 
-function displayStudent(name, ...subjects) {
-    showFunction("Student Name", name);
-    showFunction("Subjects", subjects.join(", "));
+let currentDate = new Date();
+
+showAdmission("Current Date and Time", currentDate.toString());
+
+let admissionDate = new Date(2026, 7, 15);
+
+showAdmission("Admission Date", admissionDate.toDateString());
+
+let examDate = new Date("2026-12-20T10:30:00");
+
+showAdmission("Exam Date", examDate.toDateString());
+
+showAdmission("Exam Hour", examDate.getHours());
+
+let timestampDate = new Date(0);
+
+showAdmission("Timestamp Zero", timestampDate.toISOString());
+
+showAdmission("Current Timestamp", Date.now());
+
+
+// Copying Admission Date
+
+let copiedDate = new Date(admissionDate);
+
+copiedDate.setDate(copiedDate.getDate() + 10);
+
+showAdmission("Original Admission Date", admissionDate.toDateString());
+
+showAdmission("Modified Copied Date", copiedDate.toDateString());
+
+
+// Getter Methods
+
+showAdmission("Full Year", admissionDate.getFullYear());
+
+showAdmission("Month", admissionDate.getMonth() + 1);
+
+showAdmission("Date of Month", admissionDate.getDate());
+
+showAdmission("Day of Week", admissionDate.getDay());
+
+showAdmission("Hours", admissionDate.getHours());
+
+showAdmission("Timestamp", admissionDate.getTime());
+
+
+// UTC Getter Methods
+
+showAdmission("UTC Full Year", admissionDate.getUTCFullYear());
+
+showAdmission("UTC Hours", admissionDate.getUTCHours());
+
+
+// Assignment 2: Assignment Deadline Manager
+
+let dueDate = new Date(2026, 10, 25, 10, 30, 0);
+
+showDeadline("Original Due Date", dueDate.toString());
+
+
+// Move deadline forward by seven days
+
+dueDate.setDate(dueDate.getDate() + 7);
+
+showDeadline("After Adding 7 Days", dueDate.toDateString());
+
+
+// Change Month and Year
+
+dueDate.setMonth(11);
+
+dueDate.setFullYear(2027);
+
+showDeadline("After Changing Month and Year", dueDate.toDateString());
+
+
+// Update Deadline Time
+
+dueDate.setHours(14);
+
+dueDate.setMinutes(45);
+
+dueDate.setSeconds(30);
+
+showDeadline("Updated Deadline", dueDate.toDateString());
+
+showDeadline("Updated Time", dueDate.toLocaleTimeString("en-IN"));
+
+showDeadline("Indian Date Format", dueDate.toLocaleDateString("en-IN"));
+
+showDeadline("ISO Date Format", dueDate.toISOString());
+
+
+// Move Another Date Backward by Seven Days
+
+let previousDate = new Date(2026, 11, 15);
+
+previousDate.setDate(previousDate.getDate() - 7);
+
+showDeadline("Date After Moving Back 7 Days",
+    previousDate.toDateString());
+
+
+// Date.parse() Method
+
+let dateString = "2026-12-25";
+
+let parsedDate = Date.parse(dateString);
+
+showDeadline("Date.parse() Timestamp", parsedDate);
+
+
+// Valid and Invalid Dates
+
+let validDate = new Date("2026-12-25");
+
+let invalidDate = new Date("invalid-date");
+
+showDeadline("Valid Date", validDate.toDateString());
+
+showDeadline("Invalid Date", invalidDate.toString());
+
+showDeadline("Is Valid Date",
+    !Number.isNaN(validDate.getTime()));
+
+showDeadline("Is Invalid Date",
+    Number.isNaN(invalidDate.getTime()));
+
+
+// isValidDate() Function
+
+function isValidDate(value) {
+    return value instanceof Date &&
+        !Number.isNaN(value.getTime());
 }
 
-displayStudent("Nikhil", "Java", "HTML", "CSS");
-displayStudent("Rahul", "Python", "JavaScript");
-displayStudent("Aman", "React", "Node.js", "MongoDB", "Express");
+showDeadline("Check Valid Date Function", isValidDate(validDate));
 
-
-// Calculate Total Fees
-
-function calculateTotal(...fees) {
-    let total = 0;
-
-    for (let fee of fees) {
-        total += fee;
-    }
-
-    return total;
-}
-
-showFunction("Total of Two Fees", calculateTotal(5000, 3000));
-showFunction("Total of Four Fees", calculateTotal(5000, 3000, 2000, 1000));
-showFunction("Total with No Fees", calculateTotal());
-
-
-// Format Student Marks
-
-function formatMarks(name, ...marks) {
-    let newMarks = marks.map(mark => mark + 5);
-
-    showFunction("Student Name", name);
-    showFunction("Original Marks", marks.join(", "));
-    showFunction("Formatted Marks", newMarks.join(", "));
-}
-
-formatMarks("Nikhil", 70, 75, 80);
-formatMarks("Rahul", 65, 85, 90);
-
-
-// Assignment 2: Student Record Organizer
-
-let scores = [85, 90, 78, 88, 92];
-
-let [firstScore, ...remainingScores] = scores;
-
-showRecord("First Score", firstScore);
-showRecord("Remaining Scores", remainingScores.join(", "));
-
-
-let studentList = ["Nikhil", "Rahul", "Aman", "Rohit", "Karan"];
-
-let [student1, student2, ...otherStudents] = studentList;
-
-showRecord("First Student", student1);
-showRecord("Second Student", student2);
-showRecord("Other Students", otherStudents.join(", "));
-
-
-// Rest with Empty Array
-
-let singleStudent = ["Nikhil"];
-
-let [onlyStudent, ...remainingStudents] = singleStudent;
-
-showRecord("Only Student", onlyStudent);
-showRecord("Remaining Students", JSON.stringify(remainingStudents));
-
-
-// Object Destructuring with Rest Properties
-
-let student = {
-    name: "Nikhil",
-    email: "nikhil@gmail.com",
-    course: "CSE",
-    city: "Bhopal",
-    age: 23
-};
-
-let { name, ...otherDetails } = student;
-
-showRecord("Student Name", name);
-showRecord("Other Details", JSON.stringify(otherDetails));
-showRecord("Original Student Object", JSON.stringify(student));
-
-
-// Product Object
-
-let product = {
-    name: "Laptop",
-    price: 55000,
-    brand: "ASUS",
-    inStock: true
-};
-
-let { name: productName, price, ...otherInfo } = product;
-
-showRecord("Product Name", productName);
-showRecord("Product Price", price);
-showRecord("Other Product Information", JSON.stringify(otherInfo));
-showRecord("Original Product Object", JSON.stringify(product));
+showDeadline("Check Invalid Date Function", isValidDate(invalidDate));
