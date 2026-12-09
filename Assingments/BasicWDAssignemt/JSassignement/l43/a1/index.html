@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Submission & Reading Values</title>
+</head>
+<body>
+
+    <h1>RICR Student Registration Form</h1>
+
+    <form id="studentForm">
+        <label>Full Name:</label>
+        <input type="text" id="studentName" name="studentName">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" id="studentEmail" name="studentEmail">
+        <br><br>
+
+        <label>Course:</label>
+        <input type="text" id="studentCourse" name="studentCourse">
+        <br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div id="studentOutput"></div>
+
+    <hr>
+
+    <h1>RICR Course Enquiry Form</h1>
+
+    <form id="courseEnquiryForm">
+        <label>Name:</label>
+        <input type="text" id="visitorName" name="visitorName">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" id="visitorEmail" name="visitorEmail">
+        <br><br>
+
+        <label>Phone:</label>
+        <input type="tel" id="visitorPhone" name="visitorPhone">
+        <br><br>
+
+        <label>Interested Course:</label>
+        <input type="text" id="interestedCourse" name="interestedCourse">
+        <br><br>
+
+        <button type="submit">Submit Enquiry</button>
+    </form>
+
+    <div id="enquiryOutput"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
