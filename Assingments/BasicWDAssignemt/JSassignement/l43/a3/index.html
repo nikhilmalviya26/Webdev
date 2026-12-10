@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Required, Email & Password Validation</title>
+</head>
+<body>
+
+    <h1>RICR Student Registration Form Validator</h1>
+
+    <form id="studentForm">
+        <label>Full Name:</label>
+        <input type="text" id="fullName" name="fullName" required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" id="studentEmail" name="email" required>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="studentPassword" name="password"
+               required minlength="8" maxlength="20">
+        <br><br>
+
+        <button type="button" id="checkEmail">Check Email</button>
+        <button type="button" id="checkPassword">Check Password</button>
+    </form>
+
+    <div id="studentOutput"></div>
+
+    <hr>
+
+    <h1>RICR Course Account Registration System</h1>
+
+    <form id="registrationForm" novalidate>
+        <label>Email:</label>
+        <input type="email" id="registrationEmail" name="email" required>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="registrationPassword" name="password"
+               required minlength="8" maxlength="20">
+        <br><br>
+
+        <button type="submit">Submit Registration</button>
+    </form>
+
+    <div id="registrationOutput"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
