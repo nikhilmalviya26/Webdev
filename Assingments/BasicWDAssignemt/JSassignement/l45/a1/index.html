@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>localStorage & sessionStorage</title>
+</head>
+<body>
+
+    <h1>RICR Student Preference Manager</h1>
+
+    <label>Preferred Language:</label>
+    <input type="text" id="language" placeholder="Enter language">
+    <br><br>
+
+    <label>Preferred Theme:</label>
+    <select id="theme">
+        <option value="">Select Theme</option>
+        <option value="Light">Light</option>
+        <option value="Dark">Dark</option>
+    </select>
+    <br><br>
+
+    <button id="savePreferences">Save Preferences</button>
+    <button id="loadPreferences">Load Preferences</button>
+    <button id="removeTheme">Remove Theme</button>
+    <button id="clearPreferences">Clear Preferences</button>
+
+    <div id="preferenceOutput"></div>
+
+    <hr>
+
+    <h1>RICR Temporary Course Activity Tracker</h1>
+
+    <label>Current Lesson:</label>
+    <input type="text" id="lesson" placeholder="Enter lesson name">
+    <br><br>
+
+    <label>Activity Step:</label>
+    <input type="number" id="step" placeholder="Enter activity step">
+    <br><br>
+
+    <button id="saveProgress">Save Progress</button>
+    <button id="restoreProgress">Restore Progress</button>
+    <button id="removeProgress">Remove Progress</button>
+    <button id="clearSession">Clear Session Data</button>
+
+    <div id="progressOutput"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
