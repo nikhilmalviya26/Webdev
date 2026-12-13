@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies & Browser Data Storage</title>
+</head>
+<body>
+
+    <h1>RICR Student Preference Cookie Manager</h1>
+
+    <label>Preferred Language:</label>
+    <input type="text" id="language" placeholder="Enter language">
+    <br><br>
+
+    <label>Preferred Theme:</label>
+    <select id="theme">
+        <option value="">Select Theme</option>
+        <option value="Light">Light</option>
+        <option value="Dark">Dark</option>
+    </select>
+    <br><br>
+
+    <button id="savePreferences">Save Preferences</button>
+    <button id="viewPreferences">View Preferences</button>
+    <button id="updateTheme">Update Theme</button>
+    <button id="deleteTheme">Delete Theme</button>
+
+    <div id="preferenceOutput"></div>
+
+    <hr>
+
+    <h1>RICR Course Session Cookie Manager</h1>
+
+    <button id="createCourse">Create Course Cookie</button>
+    <button id="createActivity">Create Activity Cookie</button>
+    <button id="viewCookies">View Cookies</button>
+    <button id="updateCourse">Update Course Cookie</button>
+    <button id="expireCourse">Expire Course Cookie</button>
+
+    <div id="courseOutput"></div>
+
+    <hr>
+
+    <h2>Cookie Attributes</h2>
+    <div id="cookieInfo"></div>
+
+    <h2>Cookies vs localStorage vs sessionStorage</h2>
+    <div id="storageComparison"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
