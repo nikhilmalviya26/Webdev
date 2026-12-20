@@ -1,0 +1,3 @@
+const CourseCard = (CourseData) =>{
+
+}
