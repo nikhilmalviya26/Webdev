@@ -41,17 +41,7 @@ const ProductDetails = () => {
           </div>
         </div>
       ) : (
-        <div className="flex flex-row gap-3 p-5">
-          <img
-            src={product.image}
-            alt={product.title}
-            className="w-full h-64 object-contain"
-          />
-
-          <p className="text-xl font-medium">{product.title}</p>
-
-          <p className="text-lg font-semibold">₹ {product.price * 100}</p>
-        </div>
+        <div>{product.title}</div>
       )}
     </>
   );
