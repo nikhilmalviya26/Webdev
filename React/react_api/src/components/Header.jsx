@@ -19,15 +19,19 @@ const Header = () => {
           <Link to={"/products"}>Products</Link>
           <Link to={"/add-product"}>Add Product</Link>
 
-          <div
-            className="relative flex gap-4 items-center border border-green-700 px-2 rounded-full"
-            onClick={() => setIsDark(!isDark)}
-          >
+          <div className="relative flex gap-4 items-center border border-green-700 px-2 rounded-full">
             <div
               className={`absolute border w-1/2 h-full rounded-full ${isDark ? "left-1/2" : "left-0"} duration-200`}
             ></div>
-            <CiLight />
-            <CiDark />
+            <CiLight
+              onClick={() => setIsDark(false)}
+              className="cursor-pointer"
+            />
+
+            <CiDark
+              onClick={() => setIsDark(true)}
+              className="cursor-pointer"
+            />
           </div>
         </div>
       </div>
